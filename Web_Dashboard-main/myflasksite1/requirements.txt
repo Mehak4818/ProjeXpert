@@ -1,0 +1,9 @@
+Flask==2.3.2
+requests==2.31.0
+Werkzeug==2.3.4
+gunicorn
+Flask-WTF
+Werkzeug
+Jinja2
+itsdangerous
+click

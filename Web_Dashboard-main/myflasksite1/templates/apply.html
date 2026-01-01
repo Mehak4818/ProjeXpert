@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Apply to Project</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f0fdfa 100%);
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      max-width: 540px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 32px 28px;
+      text-align: left;
+    }
+    h1 {
+      color: #2563eb;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .project-details {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 18px 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 4px rgba(37,99,235,0.06);
+    }
+    .project-details h2 {
+      margin: 0 0 8px 0;
+      color: #1e293b;
+      font-size: 1.2em;
+    }
+    .project-details p {
+      margin: 4px 0;
+      color: #334155;
+      font-size: 1em;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    label {
+      font-weight: 500;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+    input[type="text"], textarea {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #b6c2d1;
+      font-size: 1rem;
+      background: #f8fafc;
+      resize: vertical;
+    }
+    textarea {
+      min-height: 70px;
+      max-height: 200px;
+    }
+    .submit-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.07);
+      align-self: flex-end;
+    }
+    .submit-btn:hover {
+      background: #1e40af;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Apply to Project</h1>
+    <div class="project-details">
+      <h2>{{ project.title }}</h2>
+      <p><strong>Description:</strong> {{ project.description }}</p>
+      <p><strong>By:</strong> {{ project.name }} ({{ project.email }})</p>
+      {% if project.media_path %}
+        <p><a href="{{ url_for('static', filename='uploads/projects/' ~ project.media_path) }}" target="_blank">View Media</a></p>
+      {% endif %}
+    </div>
+    <form method="post">
+      <div>
+        <label for="skills">Your Skills (comma separated):</label>
+        <input type="text" id="skills" name="skills" placeholder="e.g. Python, Data Analysis, Leadership" required>
+      </div>
+      <div>
+        <label for="about">Tell us about yourself:</label>
+        <textarea id="about" name="about" placeholder="Write a brief introduction..." required></textarea>
+      </div>
+      <button class="submit-btn" type="submit">Submit Application</button>
+    </form>
+  </div>
+</body>
+</html>

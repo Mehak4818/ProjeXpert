@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Search — EduConnect</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f0fdfa 100%);
+      /* subtle blue-green gradient */
+    }
+    .container {
+      max-width: 700px;
+      margin: 48px auto;
+      background: rgba(255,255,255,0.95);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      padding: 32px 24px;
+    }
+    h1 {
+      text-align: center;
+      color: #2d3a4a;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+    #searchForm {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    #searchForm input, #searchForm select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #b6c2d1;
+      font-size: 1rem;
+      background: #f8fafc;
+    }
+    #searchForm button {
+      padding: 8px 20px;
+      border-radius: 6px;
+      border: none;
+      background: #6366f1;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #searchForm button:hover {
+      background: #4338ca;
+    }
+    .user-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .user-list li {
+      background: #f1f5f9;
+      margin-bottom: 10px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .user-list li strong {
+      color: #2563eb;
+    }
+    .user-list li em {
+      color: #64748b;
+      font-style: normal;
+      font-size: 0.98em;
+    }
+    .user-list li a {
+      margin-left: auto;
+      color: #10b981;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .user-list li a:hover {
+      text-decoration: underline;
+    }
+    #results p {
+      text-align: center;
+      color: #64748b;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Search Accounts</h1>
+    <form id="searchForm" onsubmit="return false;">
+      <input id="name" placeholder="Name contains">
+      <select id="role">
+        <option value="">Any role</option>
+        <option value="user">User</option>
+        <option value="prof">Professor</option>
+      </select>
+      <input id="skills" placeholder="Skills (comma separated)">
+      <button onclick="searchUsers()">Search</button>
+    </form>
+    <div id="results"></div>
+  </div>
+  <script>
+  async function searchUsers(){
+    const name = document.getElementById('name').value;
+    const role = document.getElementById('role').value;
+    const skills = document.getElementById('skills').value;
+    const qs = new URLSearchParams({name, role, skills});
+    const res = await fetch('/api/search_users?' + qs.toString());
+    const data = await res.json();
+    const results = document.getElementById('results');
+    if(data.results.length === 0){
+      results.innerHTML = '<p>No users found.</p>';
+      return;
+    }
+    let html = '<ul class="user-list">';
+    data.results.forEach(u => {
+      html += `<li><strong>${u.name}</strong> — ${u.email} — <em>${u.role}</em> — Skills: ${u.skills || ''} — <a href="/profile/${u.id}">View</a></li>`;
+    });
+    html += '</ul>';
+    results.innerHTML = html;
+  }
+  </script>
+</body>
+</html>

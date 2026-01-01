@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user['name'] }} - Profile</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f9fb; margin: 0; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.07); padding: 32px 24px; }
+        .avatar { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 16px; background: #eee; display: block; }
+        h1 { color: #2563eb; margin-bottom: 8px; }
+        .info { margin-bottom: 10px; }
+        .links { margin-top: 16px; }
+        .links a { margin-right: 10px; color: #2563eb; text-decoration: none; font-weight: bold; }
+        .section-title { color: #2563eb; margin-top: 24px; margin-bottom: 8px; font-size: 1.1em; }
+        .fallback { color: #888; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='uploads/' ~ (user['profile_pic'] if user['profile_pic'] else 'default_avatar.png')) }}" alt="Profile Picture" class="avatar">
+        <h1>{{ user['name'] if user['name'] else 'No name provided' }}</h1>
+        <div class="info">
+            <strong>Bio:</strong>
+            {% if user['description'] %}
+                {{ user['description'] }}
+            {% else %}
+                <span class="fallback">No bio provided.</span>
+            {% endif %}
+        </div>
+        <div class="info">
+            <strong>Department:</strong>
+            {{ user['department'] or 'Not specified' }}
+        </div>
+        
+        <div class="info">
+            <strong>Skills:</strong>
+            {{ user['skills'] or 'No skills listed.' }}
+        </div>
+        
+        <div class="section-title">Links</div>
+        <div class="links">
+            {% if user['github'] %}
+                <a href="{{ user['github'] }}" target="_blank">GitHub</a>
+            {% endif %}
+            {% if user['linkedin'] %}
+                <a href="{{ user['linkedin'] }}" target="_blank">LinkedIn</a>
+            {% endif %}
+            {% if user['instagram'] %}
+                <a href="{{ user['instagram'] }}" target="_blank">Instagram</a>
+            {% endif %}
+            {% if user['media_files'] %}
+                <a href="{{ user['media_files'] }}" target="_blank">Portfolio/Media</a>
+            {% endif %}
+            {% if not (user['github'] or user['linkedin'] or user['instagram'] or user['media_files']) %}
+                <span class="fallback">No links provided.</span>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

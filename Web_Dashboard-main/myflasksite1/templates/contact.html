@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contact — ProjeXpert</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">ProjeXpert</div>
+    <nav>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('search_page') }}">Search</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+      <a href="{{ url_for('index') }}">Landing</a>
+    </nav>
+  </header>
+
+  <main class="contact-container">
+    <h1>Contact Us</h1>
+    <p>Email: support@example.com (replace with your address)</p>
+    <div class="formt">
+    <form method="post" >
+      
+      <input placeholder="Your name" required>
+      <input placeholder="Your email" required>
+      <textarea placeholder="Your Feedback" rows="5" required class="robot"></textarea>
+      <button type="submit" class="sub-btn">Send</button>
+      
+      
+    </form>
+    </div>
+  </main>
+</body>
+</html>

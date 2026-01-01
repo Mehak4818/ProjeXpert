@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>EduConnect — Landing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">EduConnect</div>
+    <nav>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('search_page') }}">Search</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+      {% endif %}
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>Welcome to EduConnect</h1>
+      <p>A platform where professors and students collaborate for research and knowledge sharing.</p>
+
+      <div class="stats">
+        <span id="profCount">{{ prof_count }}</span>
+        <p>Professors already using our platform</p>
+      </div>
+
+      {% if not session.get('user_id') %}
+        <p class="small">Login to access Home & Search pages.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <div class="about-section">
+  <h2>About Us</h2>
+  <p>
+    We are a team of passionate developers dedicated to creating sleek and modern websites. 
+    Our goal is to make your online experience seamless and enjoyable. 
+    Learn more about our.
+  </p>
+</div>
+</body>
+</html>

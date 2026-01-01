@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Professors</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f9fb; margin: 0; }
+        .container { max-width: 700px; margin: 40px auto; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.07); padding: 32px 24px; }
+        .prof-card { background: #f1f5f9; border-radius: 8px; padding: 16px; margin-bottom: 14px; display: flex; align-items: flex-start; }
+        .prof-card img { width: 80px; height: 80px; border-radius: 50%; margin-right: 20px; object-fit: cover; }
+        .prof-info { flex: 1; }
+        .prof-info h3 { margin: 0; color: #2563eb; }
+        .prof-info p { margin: 4px 0; }
+        .prof-info .links a { margin-right: 10px; color: #2563eb; text-decoration: none; font-weight: bold; }
+        .section-title { color: #2563eb; margin-top: 12px; margin-bottom: 4px; font-size: 1em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>All Professors</h1>
+        <p><strong>Number of Professors:</strong> {{ profs|length }}</p>
+        {% for prof in profs %}
+        <div class="prof-card">
+            <img src="{{ url_for('static', filename='uploads/' ~ (prof['profile_pic'] if prof['profile_pic'] else 'default_avatar.png')) }}" alt="Profile Picture">
+            <div class="prof-info">
+                <h3>{{ prof['name'] }}</h3>
+                <p><strong>Email:</strong> {{ prof['email'] }}</p>
+                <p><strong>Bio:</strong> {{ prof['description'] or 'No bio provided.' }}</p>
+                <p><strong>Skills:</strong> {{ prof['skills'] or 'No skills listed.' }}</p>
+                <div class="section-title">Links</div>
+                <div class="links">
+                    {% if prof['github'] %}
+                        <a href="{{ prof['github'] }}" target="_blank">GitHub</a>
+                    {% endif %}
+                    {% if prof['linkedin'] %}
+                        <a href="{{ prof['linkedin'] }}" target="_blank">LinkedIn</a>
+                    {% endif %}
+                    {% if prof['instagram'] %}
+                        <a href="{{ prof['instagram'] }}" target="_blank">Instagram</a>
+                    {% endif %}
+                    {% if prof['media_files'] %}
+                        <a href="{{ prof['media_files'] }}" target="_blank">Portfolio/Media</a>
+                    {% endif %}
+                    {% if not (prof['github'] or prof['linkedin'] or prof['instagram'] or prof['media_files']) %}
+                        <span>No links provided.</span>
+                    {% endif %}
+                </div>
+                <a href="{{ url_for('profile', user_id=prof['id']) }}">View Full Profile</a>
+            </div>
+        </div>
+        {% else %}
+        <p>No professors found.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

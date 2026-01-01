@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Projects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f9fb;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.07);
+            padding: 32px 24px;
+        }
+        h1 {
+            color: #2563eb;
+            margin-bottom: 24px;
+        }
+        .project-list {
+            margin-bottom: 32px;
+        }
+        .project-card {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .project-card h3 {
+            margin: 0 0 8px 0;
+        }
+        .project-card p {
+            margin: 0 0 4px 0;
+        }
+        .project-card:hover {
+            box-shadow: 0 4px 16px rgba(37,99,235,0.15);
+        }
+        .project-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Projects</h1>
+        <div class="project-list">
+            <h2>Projects You Created</h2>
+            {% if user_projects %}
+                {% for project in user_projects %}
+                    <a class="project-link" href="{{ url_for('project_applicants', project_id=project['id']) }}" style="text-decoration:none;color:inherit;">
+                        <div class="project-card" style="cursor:pointer;">
+                            <h3>{{ project['title'] }}</h3>
+                            <p>{{ project['description'] }}</p>
+                    </div>
+            </a>
+        {% endfor %}
+    {% else %}
+        <p>You haven't created any projects yet.</p>
+    {% endif %}
+</div>
+        <div class="project-list">
+            <h2>Projects You're Part Of</h2>
+            {% if participating_projects %}
+                {% for project in participating_projects %}
+                    <div class="project-card">
+                        <h3>{{ project['title'] }}</h3>
+                        <p>{{ project['description'] }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>You're not part of any projects yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
